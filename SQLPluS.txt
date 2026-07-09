@@ -1,0 +1,74 @@
+SQL*Plus: Release 10.2.0.3.0 - Production on Tue Jul 7 15:05:54 2026
+
+Copyright (c) 1982, 2006, Oracle.  All Rights Reserved.
+
+Enter user-name: maro
+Enter password:
+
+Connected to:
+Oracle Database 10g Enterprise Edition Release 10.2.0.3.0 - Production
+With the Partitioning, OLAP and Data Mining options
+
+SQL> SET SERVEROUTPUT ON;
+SQL> DECLARE
+  2  message VARCHAR(20) := 'Hello, World';
+  3  BEGIN
+  4  DBMS_OUTPUT.PUT_LINE(message);
+  5  END;
+  6  /
+Hello, World
+
+PL/SQL procedure successfully completed.
+
+SQL> BEGIN
+  2  DBMS_OUTPUT.PUT_LINE(message);
+  3  END;
+  4  /
+DBMS_OUTPUT.PUT_LINE(message);
+                     *
+ERROR at line 2:
+ORA-06550: line 2, column 22:
+PLS-00201: identifier 'MESSAGE' must be declared
+ORA-06550: line 2, column 1:
+PL/SQL: Statement ignored
+
+
+SQL> BEGIN
+  2  DBMS_OUTPUT.PUT_LINE('message');
+  3  END;
+  4  /
+message
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE
+  2  P NUMBER := &P;
+  3  R NUMER := &R;
+  4  N NUMBER := &N;
+  5  si NUMBER ;
+  6  BEGIN
+  7   si := (p * r  * n) / 100;
+  8  DBMS_OUTPUT.PUT_LINE(' Simple Ineterest = ' || si);
+  9  END;
+ 10  /
+Enter value for p: 50
+old   2: P NUMBER := &P;
+new   2: P NUMBER := 50;
+Enter value for r: 20
+old   3: R NUMER := &R;
+new   3: R NUMER := 20;
+Enter value for n: 20
+old   4: N NUMBER := &N;
+new   4: N NUMBER := 20;
+R NUMER := 20;
+  *
+ERROR at line 3:
+ORA-06550: line 3, column 3:
+PLS-00201: identifier 'NUMER' must be declared
+ORA-06550: line 3, column 3:
+PL/SQL: Item ignored
+ORA-06550: line 7, column 13:
+PLS-00320: the declaration of the type of this expression is incomplete or
+malformed
+ORA-06550: line 7, column 2:
+PL/SQL: Statement ignored
